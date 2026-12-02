@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #F7F4EC;
+  --color-clay: #EFEAE0;
+  --color-stone: #E5DEC9;
+  --color-loam: #14281D;
+  --color-loam-deep: #0E1D15;
+  --color-leaf: #3B6E38;
+  --color-sprout: #6FA33D;
+  --color-ochre: #C97A2B;
+  --color-wheat: #E5A93C;
+  --color-ink: #1D1B18;
+  --color-muted: #5C574D;
+
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, sans-serif;
+  --font-gujarati: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle natural paper fiber grain overlay */
+.grain-overlay {
+  background-image: radial-gradient(rgba(29, 27, 24, 0.045) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Infinite smooth crop ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars cleanly inside horizontal scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
